@@ -3,11 +3,9 @@ name = "aoc26"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "Fiskehandleren", email = "carljohanastrup@gmail.com" }
-]
+authors = [{ name = "Fiskehandleren" }]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["ruff>=0.17.6", "ty>=0.0.115"]
 
 [project.scripts]
 aoc26 = "aoc26:main"
