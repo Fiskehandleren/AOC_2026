@@ -1,6 +1,6 @@
 from typing import override
 
-from aoc26.base import Solution
+from base import Solution
 
 
 class DayOneSolution(Solution):
