@@ -16,6 +16,9 @@ class DayOneSolution(Solution):
         self.numbers = [int(number.strip()) for number in numbers]
 
     def create_cache(self) -> None:
+        if self.numbers is None:
+            raise ValueError("Run preprocess_input")
+
         self.counter = {}
 
         for number in self.numbers:
