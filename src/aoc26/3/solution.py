@@ -26,15 +26,13 @@ class Square(NamedTuple):
 
 
 class DayThreeSolution(Solution):
-    matrix: NDArray | None = None
+    matrix: NDArray
 
     @override
     def preprocess_input(self) -> None:
         self.matrix = load_array_from_text(self.input_path)
 
     def in_bounds(self, row: int, col: int) -> bool:
-        if self.matrix is None:
-            raise ValueError("Run preprocesing")
         rows, cols = self.matrix.shape
         return 0 <= row < rows and 0 <= col < cols
 
@@ -71,9 +69,6 @@ class DayThreeSolution(Solution):
 
     @override
     def solve_first_problem(self) -> None:
-        if self.matrix is None:
-            raise ValueError("Run preprocesing")
-
         n = self.matrix.shape[0]
 
         number_of_squares = 0
@@ -88,12 +83,6 @@ class DayThreeSolution(Solution):
                     number_of_squares += int(self.is_normal_square(i, j, k))
 
         print(number_of_squares)
-
-    def in_bounds(self, row: int, col: int) -> bool:
-        if self.matrix is None:
-            raise ValueError("Run preprocesing")
-        rows, cols = self.matrix.shape
-        return 0 <= row < rows and 0 <= col < cols
 
     def solve_second_problem(self) -> None:
         if self.matrix is None:
